@@ -47,3 +47,9 @@ This is a standing user delegation for Taskgraph work only (`taskgraph-solo` / `
 - **Implementation:** Codex workers. Select the model and supported effort per Task from the Taskgraph Codex lanes, using `gpt-6.2-sol`, `gpt-6.2-astra` and `gpt-6-luna` (the 2026-11-18 lane IDs; when the lanes move to new IDs, update this line in the same change); pass the selection explicitly and verify it from the rollout.
 - **Independent review:** a separate Claude session, not the Coordinator, using `claude-opus-5-5` or `claude-sonnet-5-5` per the review lane; planning and design judgement may use `claude-fable-5-2`.
 - Apply this within existing Task, Dispatch, Eval, time and cost limits without asking again. Explicit instructions in the request or project take precedence, and paid calibration or experiments still need their own approval.
+
+## Machine-local instructions
+
+@~/.claude/local.md
+
+`~/.claude/local.md` is optional and untracked. It holds instructions that apply only to the current machine, such as local tools and where their credentials live. Never commit it to this repository or copy secrets into it.

@@ -46,6 +46,7 @@ dotfiles/
 
 ## 업데이트 이력
 
+- 2026-11-30: 기계별 Claude 지침 `~/.claude/local.md` import 추가 — git 추적 대상 아님, 없으면 무시
 - 2026-09-26: AI 에이전트 전역 지침(`shared/ai/`) 추가 — `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` symlink
 - 2026-04-05: dotfiles 구조 개편 (machines/shared 분리)
 - 2026-04-04: 초기 생성
