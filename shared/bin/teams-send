@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# teams-send: post a message to a Teams chat via a Workflows webhook.
+# Usage:
+#   teams-send -c ai-dev "message"   # send to the chat whose URL is in ~/.config/teams/ai-dev
+#   echo "message" | teams-send -c ai-dev
+#   teams-send -c ai-dev -t "Title" "message"   # optional bold title line
+#   teams-send -n "message"          # dry run: print payload, do not send
+#   teams-send -l                    # list configured chats
+# Without -c, the only configured chat is used; with several, -c is required.
+# Each chat needs its own Workflows webhook; one URL always posts to one chat.
+set -euo pipefail
+
+conf_dir="${TEAMS_CONFIG_DIR:-$HOME/.config/teams}"
+
+usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+list_chats() {
+  [ -d "$conf_dir" ] || return 0
+  find "$conf_dir" -maxdepth 1 -type f ! -name '.*' -exec basename {} \; | sort
+}
+
+title="" chat="" dry_run=0
+while getopts ":c:t:nlh" opt; do
+  case "$opt" in
+    c) chat="$OPTARG" ;;
+    t) title="$OPTARG" ;;
+    n) dry_run=1 ;;
+    l) list_chats; exit 0 ;;
+    h) usage 0 ;;
+    :) echo "teams-send: -$OPTARG needs a value" >&2; exit 2 ;;
+    *) echo "teams-send: unknown option -$OPTARG" >&2; usage 2 >&2 ;;
+  esac
+done
+shift $((OPTIND - 1))
+
+if [ $# -gt 0 ]; then
+  message="$*"
+elif [ ! -t 0 ]; then
+  message="$(cat)"
+else
+  echo "teams-send: no message (give arguments or pipe stdin)" >&2; exit 2
+fi
+if [ -z "${message//[[:space:]]/}" ]; then
+  echo "teams-send: message is empty" >&2; exit 2
+fi
+
+payload="$(jq -n --arg title "$title" --arg text "$message" '{
+  type: "message",
+  attachments: [{
+    contentType: "application/vnd.microsoft.card.adaptive",
+    content: {
+      type: "AdaptiveCard",
+      version: "1.4",
+      body: (
+        (if $title == "" then [] else [{type: "TextBlock", text: $title, weight: "Bolder", size: "Medium", wrap: true}] end)
+        + [{type: "TextBlock", text: $text, wrap: true}]
+      )
+    }
+  }]
+}')"
+
+if [ "$dry_run" -eq 1 ]; then
+  printf '%s\n' "$payload"; exit 0
+fi
+
+# Resolve the target chat. Never guess when several chats exist.
+if [ -z "$chat" ]; then
+  chats="$(list_chats)"
+  count="$(printf '%s' "$chats" | grep -c . || true)"
+  if [ "$count" -eq 1 ]; then
+    chat="$chats"
+  elif [ "$count" -eq 0 ]; then
+    echo "teams-send: no chat configured in $conf_dir" >&2; exit 1
+  else
+    echo "teams-send: several chats configured; choose one with -c:" >&2
+    printf '  %s\n' $chats >&2; exit 2
+  fi
+fi
+case "$chat" in
+  ''|*[!A-Za-z0-9_-]*) echo "teams-send: invalid chat name: $chat (use letters, digits, - or _)" >&2; exit 2 ;;
+esac
+webhook_file="$conf_dir/$chat"
+if [ ! -r "$webhook_file" ]; then
+  echo "teams-send: unknown chat '$chat' (no file $webhook_file)" >&2
+  echo "configured chats:" >&2; list_chats | sed 's/^/  /' >&2; exit 1
+fi
+url="$(tr -d '[:space:]' < "$webhook_file")"
+case "$url" in
+  https://*) ;;
+  *) echo "teams-send: $webhook_file does not hold an https URL" >&2; exit 1 ;;
+esac
+
+# Pass the URL through a curl config on stdin so it never shows in ps output.
+body_file="$(mktemp)"; trap 'rm -f "$body_file"' EXIT
+code="$(printf 'url = "%s"\n' "$url" | curl -sS -K - -X POST \
+  -H 'Content-Type: application/json' --data-binary "$payload" \
+  -o "$body_file" -w '%{http_code}' --max-time 30)" || {
+  echo "teams-send: request failed" >&2; exit 1; }
+
+if [ "${code:0:1}" = "2" ]; then
+  echo "teams-send: sent to $chat (HTTP $code)"
+else
+  echo "teams-send: HTTP $code from $chat" >&2
+  head -c 500 "$body_file" >&2; echo >&2
+  exit 1
+fi
