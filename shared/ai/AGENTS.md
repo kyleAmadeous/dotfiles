@@ -102,7 +102,7 @@ The bot never decides these:
 - data changes that are hard to undo;
 - facts only I have: credentials, my network, my preferences.
 
-One exception: the bot may decide one extra attempt for the same Task, at most once per Task per night, when the question cites the session's diagnosis record of the failed attempts and the attempt stays inside the approved model lane, lock and time limits. A second extra attempt for that Task is reserved. (game-nexus D688, taskgraph-lab D-97, 2026-12-03.)
+One exception: the bot may decide one extra attempt for the same Task lineage (a rewritten Task keeps the count of the Task it replaces), at most once per lineage per delegation (one ledger `started_at`), when the question cites the session's diagnosis record of the failed attempts and the attempt stays inside the approved model lane, lock, time, paid-call and credit limits. A second extra attempt for that lineage is reserved. (game-nexus D688, taskgraph-lab D-97, 2026-12-03.)
 
 ### A hold always has a direction
 
