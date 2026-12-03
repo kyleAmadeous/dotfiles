@@ -97,10 +97,12 @@ The bot never decides these:
 
 - approving or starting a Run I have not already approved;
 - widening product scope;
-- more budget: paid credits, VM time, paid calls over the approved amount, extra attempts over a cap;
+- more budget: paid credits, VM time, paid calls over the approved amount, extra attempts over a cap (one exception below);
 - merge or deploy beyond your existing delivery authority;
 - data changes that are hard to undo;
 - facts only I have: credentials, my network, my preferences.
+
+One exception: the bot may decide one extra attempt for the same Task, at most once per Task per night, when the question cites the session's diagnosis record of the failed attempts and the attempt stays inside the approved model lane, lock and time limits. A second extra attempt for that Task is reserved. (game-nexus D688, taskgraph-lab D-97, 2026-12-03.)
 
 ### A hold always has a direction
 
