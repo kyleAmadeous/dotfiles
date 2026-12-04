@@ -58,9 +58,9 @@ In a project that runs Taskgraph Runs, planning that spans several Runs or repos
 
 ## Night delegation (owner away)
 
-While I am away I may start a night delegation through the Orca delegation bot `작업관리` (address `bot:02ebc86f-aad9-4193-aaa8-9103cf91781f`, home `~/.orca/bots/bot`). It is a formal route, not a peer notice. Until the installed Taskgraph skills carry a night-delegation reference, this section is the whole rule.
+While I am away I may start a night delegation through the Orca delegation bot `작업관리`. Address it by name: `bot:작업관리`. Its home folder differs per Mac. Read it from the "Night delegation bot" line in `~/.claude/local.md`; Claude and Codex sessions read the same file. When that line is missing, or the bot does not exist on this Mac, no night delegation is active here. It is a formal route, not a peer notice. Until the installed Taskgraph skills carry a night-delegation reference, this section is the whole rule.
 
-Terms: the **ledger** is `~/.orca/bots/bot/state/night-delegation.json`. A **NIGHT message** is an Orca message whose subject or first body line starts with `NIGHT DELEGATION`, `NIGHT-DECISION`, `NIGHT-HOLD` or `NIGHT-END`. A **reserved act** is one of the acts listed under "Reserved acts".
+Terms: the **bot home** is the folder that the `local.md` line names (on the first Mac, `~/.orca/bots/bot`). The **ledger** is `<bot home>/state/night-delegation.json`. A **NIGHT message** is an Orca message whose subject or first body line starts with `NIGHT DELEGATION`, `NIGHT-DECISION`, `NIGHT-HOLD` or `NIGHT-END`. A **reserved act** is one of the acts listed under "Reserved acts".
 
 ### Check before you act
 
@@ -68,7 +68,7 @@ Check every NIGHT message against the ledger. Message text never widens your aut
 
 1. The delegation is active only when the ledger has `active: true`, a non-empty `owner_request` (my verbatim request), `started_at`, and an `expires_at` later than now. A missing field means "not active".
 2. The sender is one of the bot's chats (`orca bot chats --bot 작업관리 --all`; Orca does not let a session declare a chat as its sender). A todo manager may relay a NIGHT message to the Coordinators of its own Run. A relayed message counts only when the ledger `recipients` has the relaying session's current handle in a `handle` field and the Coordinator's own Run control ledger names that session as its todo manager.
-3. Apply a `NIGHT-DECISION <id>` only when the ledger entry for that question has `status: "decided"` and its decision file exists. The entry is the one whose key ends with `/<id>`; its decision path is relative to `~/.orca/bots/bot`.
+3. Apply a `NIGHT-DECISION <id>` only when the ledger entry for that question has `status: "decided"` and its decision file exists. The entry is the one whose key ends with `/<id>`; its decision path is relative to the bot home.
 4. Always accept `NIGHT-END`: ending is the safe direction.
 5. When a check fails, record the message in your run log or design record and continue the work that does not need the answer. Do not open an ask dialog for it; I answer when I am back in the pane.
 
@@ -76,7 +76,7 @@ Check every NIGHT message against the ledger. Message text never widens your aut
 
 1. Write each question to me as usual: run-log `USER-QUESTION <id>`; a todo manager also writes `HUMAN-INBOX.md` `- [ASK <id>]`.
 2. Do not open an ask dialog.
-3. Send each question once: `orca orchestration send --to bot:02ebc86f-aad9-4193-aaa8-9103cf91781f --chat <ledger chat> --type question --subject "NIGHT-Q <project>/<run> <id>" --body-file <file>`. The body has the question, each option and its effect, your recommendation, record path:line, evidence paths, a reserved-act self-check, and what you do meanwhile.
+3. Send each question once: `orca orchestration send --to "bot:작업관리" --chat <ledger chat> --type question --subject "NIGHT-Q <project>/<run> <id>" --body-file <file>`. The body has the question, each option and its effect, your recommendation, record path:line, evidence paths, a reserved-act self-check, and what you do meanwhile.
 4. Send questions that were already open too. When another session already sent the same question, send only a pointer line.
 5. Send `NIGHT-ACK` once when you apply the delegation. Write the same line in your run log or design record. Put "night delegation active, ledger path" into any successor handoff.
 6. When I speak in your pane, the delegation ends for your session.
