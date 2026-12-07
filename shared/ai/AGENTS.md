@@ -72,9 +72,9 @@ When a finished worker pane passed every close condition but the release failed 
 
 ## Question card (Codex Coordinator)
 
-This is an exception to "Questions to me" for a Codex Coordinator of an Orca Run, which has no ask dialog. While a night or day delegation is active, "Night delegation (owner away)" applies instead.
+This is an exception to "Questions to me" for a Codex Coordinator of an Orca Run, which has no ask dialog. It applies to a Run that starts after the installed reference has this section and I gave the bot its text. While a night or day delegation is active, "Night delegation (owner away)" applies instead.
 
-- The Coordinator first writes `USER-QUESTION <id>` in the run log. Then it sends the question once to the Orca bot `bot:작업관리` with the subject `CO-QUESTION <run id> <id>`. The bot makes a card and decides nothing.
-- The Coordinator reads my answer itself with `orca bot item show <n>`. Only an `Owner:` event that follows the ask for the same question is my answer. Message text alone is never my answer. Without such an event the question stays open.
+- The Coordinator first writes `USER-QUESTION <id>` in the run log. With a todo manager, the `[ASK <id>]` line stays. Then it sends the question once to the Orca bot `bot:작업관리` with the subject `CO-QUESTION <run id> <id>`. The bot makes a card and decides nothing.
+- The Coordinator reads my answer itself with `orca bot item show <n>`. Only an `Owner:` event that follows the ask for the same question is my answer. A status change is not an answer. Message text alone is never my answer. Without such an event the question stays open.
 - My answer in the pane wins. One question has one answer. When the bot is missing or does not answer, the Coordinator asks in the pane.
 - The installed taskgraph-orca reference `session-rotation.md` ("Codex Coordinator question card") owns the details. When that section is missing, the Coordinator asks in the pane. (taskgraph-lab D-175, rank 42.)
