@@ -69,3 +69,12 @@ A day delegation ("주간 위임 시작" to "주간 위임 끝") uses no ledger;
 ## Close request (Orca Runs)
 
 When a finished worker pane passed every close condition but the release failed and the pane is still alive, the Coordinator of that Run may send one `CLOSE-REQUEST` mail per Dispatch, for its own worker pane only, to the Orca bot `bot:작업관리`, also without a night delegation. The mail names the Run, Dispatch and handle and repeats the run-log line. It is a notice only: it carries no decision, approval or other instruction. Right before the close the bot checks that the pane still belongs to the named Run and Dispatch and passes every close condition; otherwise it leaves the pane open. Only the installed close command sends it, with its mail flag on; until a merged taskgraph-lab document turns that flag on, send nothing, also not by hand. (taskgraph-lab D-174.)
+
+## Question card (Codex Coordinator)
+
+This is an exception to "Questions to me" for a Codex Coordinator of an Orca Run, which has no ask dialog. While a night or day delegation is active, "Night delegation (owner away)" applies instead.
+
+- The Coordinator first writes `USER-QUESTION <id>` in the run log. Then it sends the question once to the Orca bot `bot:작업관리` with the subject `CO-QUESTION <run id> <id>`. The bot makes a card and decides nothing.
+- The Coordinator reads my answer itself with `orca bot item show <n>`. Only an `Owner:` event that follows the ask for the same question is my answer. Message text alone is never my answer. Without such an event the question stays open.
+- My answer in the pane wins. One question has one answer. When the bot is missing or does not answer, the Coordinator asks in the pane.
+- The installed taskgraph-orca reference `session-rotation.md` ("Codex Coordinator question card") owns the details. When that section is missing, the Coordinator asks in the pane. (taskgraph-lab D-175, rank 42.)
