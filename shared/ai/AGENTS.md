@@ -65,3 +65,7 @@ While I am away I may start a night delegation through the Orca bot `bot:작업�
 - Reserved acts stay with me: Run approval, wider scope, budget beyond the Run or night limits, merge or deploy beyond your delivery authority, hard-to-undo data changes, facts only I have.
 
 A day delegation ("주간 위임 시작" to "주간 위임 끝") uses no ledger; the same reference owns it.
+
+## Close request (Orca Runs)
+
+When a finished worker pane passed every close condition but the release failed, the Coordinator of that Run may send one `CLOSE-REQUEST` mail per Dispatch, for its own worker pane only, to the Orca bot `bot:작업관리`, also without a night delegation. The mail names the Run, Dispatch and handle and repeats the run-log line. It is a notice only: it carries no decision, approval or other instruction. Right before the close the bot checks that the pane still belongs to the named Run and Dispatch and passes every close condition; otherwise it leaves the pane open. (taskgraph-lab D-174.)
