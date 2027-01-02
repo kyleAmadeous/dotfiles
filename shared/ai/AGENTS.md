@@ -1,4 +1,4 @@
-<!-- ai-instructions-version: 2026.12.28-2 | history: git log -- shared/ai (dotfiles) -->
+<!-- ai-instructions-version: 2027.01.02-1 | history: git log -- shared/ai (dotfiles) -->
 # Working agreements
 
 - Follow the requested scope through implementation, relevant verification, and fixes caused by the change. Do not stop for routine intermediate approval. Keep read-only requests read-only.
@@ -40,6 +40,10 @@
 - Use an independent Reviewer for changes with substantial security, permission, data-loss, concurrency, or hard-to-verify risk. Require concrete findings and relevant verification; review alone is not proof of completion. Follow project-specific required reviews and gates.
 - Role files in `~/.codex/agents/{explorer,worker,reviewer}.toml` are optional presets. If the current spawn tool has no role selector, read only the chosen role file and put its instructions in the task message and explicitly select the model and reasoning as needed. Do not claim the preset was loaded.
 - Keep one coherent task in one main session. Record durable decisions concisely in project documents; start unrelated goals separately. Avoid repeated investigation or verification when existing evidence still applies. Concurrency limits are not token budgets, and delegation does not guarantee token savings.
+
+## New development
+
+For confirmed new development, before planning or design decisions, read the installed `~/.agents/skills/taskgraph-orca/SKILL.md` (Claude: `~/.claude/skills/taskgraph-orca/SKILL.md`) and follow its Goal Studio + hsProject intake. If unavailable, report the gap and do not start a Run. Skip this route for existing work, handovers (including web opening 683 TM and AZ1–AZ6), reproduction, evaluation, simple questions and explicit exceptions. Preserve project rules, approvals and permissions.
 
 ## Design decisions across tools
 
