@@ -1,4 +1,4 @@
-<!-- ai-instructions-version: 2026.12.28-2 | history: git log -- shared/ai (dotfiles) -->
+<!-- ai-instructions-version: 2027.01.02-1 | history: git log -- shared/ai (dotfiles) -->
 # Shared working agreements
 
 @~/.codex/AGENTS.md
